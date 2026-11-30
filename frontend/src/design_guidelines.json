@@ -1,0 +1,241 @@
+{
+  "theme": "dark",
+  "archetype": "THE PERFORMANCE PRO / COMMAND CENTER",
+  "identity": {
+    "name": "City Pulse Bengaluru",
+    "tagline": "Civic Voice-Report & Real-Time Urban Intelligence Engine",
+    "description": "High-velocity civic intelligence dashboard and multilingual citizen voice reporting platform for Bengaluru municipal response command."
+  },
+  "typography": {
+    "font_family_heading": "Outfit, sans-serif",
+    "font_family_body": "Plus Jakarta Sans, sans-serif",
+    "font_family_mono": "JetBrains Mono, monospace",
+    "font_import": "@import \"@fontsource-variable/outfit\";\n@import \"@fontsource-variable/plus-jakarta-sans\";\n@import \"@fontsource-variable/jetbrains-mono\";",
+    "scale_px": {
+      "display": 52,
+      "h1": 38,
+      "h2": 28,
+      "h3": 20,
+      "h4": 16,
+      "body": 15,
+      "caption": 13
+    },
+    "rules": {
+      "headings": "font-heading font-bold tracking-tight text-slate-100",
+      "stats_numbers": "font-heading font-black tracking-tight",
+      "labels_mono": "font-mono text-xs uppercase tracking-widest text-teal-300/80",
+      "body": "font-sans leading-relaxed text-slate-300"
+    }
+  },
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#0B0F19",
+        "on_bg": "#F1F5F9",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "link": "#38BDF8",
+          "error": "#F87171",
+          "success": "#34D399",
+          "warning": "#FBBF24"
+        }
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#111827",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "border": "#1E293B",
+          "accent_purple": "#8B5CF6",
+          "accent_teal": "#14B8A6"
+        }
+      },
+      {
+        "name": "glass_card",
+        "kind": "glass",
+        "contrast_against": "#0F172A",
+        "guarantee": "backdrop-blur-xl bg-slate-900/70 border border-slate-700/40 shadow-[0_8px_32px_rgba(0,0,0,0.36)]",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "highlight": "#A855F7",
+          "indicator_teal": "#2DD4BF"
+        }
+      },
+      {
+        "name": "voice_active_panel",
+        "kind": "glass",
+        "contrast_against": "#161B2E",
+        "guarantee": "backdrop-blur-2xl bg-violet-950/30 border border-violet-500/30 shadow-[0_0_40px_rgba(139,92,246,0.15)]",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#CBD5E1"
+      },
+      {
+        "name": "kpi_critical",
+        "kind": "solid",
+        "bg": "#1E1322",
+        "on_bg": "#FEE2E2",
+        "on_bg_muted": "#FCA5A5"
+      },
+      {
+        "name": "kpi_active",
+        "kind": "solid",
+        "bg": "#0F232A",
+        "on_bg": "#CCFBF1",
+        "on_bg_muted": "#5EEAD4"
+      }
+    ],
+    "accent": "#8B5CF6",
+    "on_accent": "#FFFFFF",
+    "secondary_accent": "#14B8A6",
+    "on_secondary_accent": "#042F2E",
+    "priority_badges": {
+      "P1_CRITICAL": { "bg": "bg-rose-500/15", "text": "text-rose-400", "border": "border-rose-500/30", "dot": "bg-rose-500" },
+      "P2_HIGH": { "bg": "bg-amber-500/15", "text": "text-amber-400", "border": "border-amber-500/30", "dot": "bg-amber-500" },
+      "P3_MEDIUM": { "bg": "bg-violet-500/15", "text": "text-violet-400", "border": "border-violet-500/30", "dot": "bg-violet-400" },
+      "P4_LOW": { "bg": "bg-teal-500/15", "text": "text-teal-400", "border": "border-teal-500/30", "dot": "bg-teal-400" }
+    }
+  },
+  "entry_surfaces": {
+    "/": "Command Center Layout: top KPI row (Total, Active, High-Priority, Resolved), 12-col split with live CARTO dark Bengaluru map (markers + hotspot circles) & explainable priority queue right, followed by analytics charts + filterable incident table.",
+    "/report": "Citizen Voice Console: top language pill switch (Kannada, Hindi, English), glowing interactive microphone hero with audio visualizer waveform, editable real-time transcript panel, ward selector & interactive map picker, auto-suggested category/priority badges, and fast submit action."
+  },
+  "layouts_and_grids": {
+    "navigation": "Sticky glass header with City Pulse brand emblem, live status pulse dot ('Bengaluru BBMP Grid: ACTIVE'), tab navigation (/dashboard vs /report), quick stats badge, emergency demo trigger.",
+    "dashboard_grid": "Grid 12-cols: KPI 4-stat deck (col-span-12) -> Map Section (col-span-12 lg:col-span-7) -> Live Priority & Hotspot Feed (col-span-12 lg:col-span-5) -> Category Distribution & Trends Chart (col-span-12 lg:col-span-6) -> Incident Detail Modal / Filterable Reports Table (col-span-12 lg:col-span-6 or full width).",
+    "report_grid": "Max-w-4xl mx-auto space-y-6: Hero voice card with audio waveform & record state -> Dual columns: Live Transcribe & Kannada/Hindi translated view on left, Location Ward picker + mini map on right -> Auto-extracted civic tags & submit button."
+  },
+  "motion": {
+    "engine": "framer-motion / motion (bundled in template)",
+    "micro_interactions": {
+      "mic_pulse": "Continuous glowing ring expansion with violet/teal gradient while recording state is active.",
+      "waveform_bars": "Dynamic audio-frequency style jumping CSS/SVG bars indicating live voice input or demo audio playback.",
+      "hotspot_radar": "Pulsing radial rings on Leaflet map over high incident density clusters (Indiranagar, Whitefield, Silk Board, Koramangala, Hebbal).",
+      "card_hover": "Subtle border-glow shift from slate to violet-400/teal-400 with translateY(-2px)."
+    }
+  },
+  "accessibility": {
+    "voice_fallback": "Complete keyboard-accessible fallback text input and 4 pre-recorded Bengaluru civic sample audio/transcript clips (e.g., Pothole near Sony Signal, Water pipe burst in Indiranagar, Garbage pile in Jayanagar, Streetlight fault in Whitefield).",
+    "contrast_guarantee": "All text tokens exceed WCAG AA 4.5:1 ratio over deep navy #0B0F19 and panel #111827.",
+    "aria_roles": "Role=region with aria-label on map, role=status on voice transcript, aria-live=polite on live priority queue updates."
+  },
+  "component_structure": {
+    "frontend_dir": "/app/frontend/src",
+    "pages": [
+      {
+        "route": "/",
+        "file": "frontend/src/pages/Home.tsx",
+        "description": "City Pulse Bengaluru Command Center Dashboard"
+      },
+      {
+        "route": "/report",
+        "file": "frontend/src/pages/Report.tsx",
+        "description": "Multilingual Citizen Voice Incident Reporter"
+      }
+    ],
+    "components": [
+      "frontend/src/components/Navbar.tsx",
+      "frontend/src/components/KpiDeck.tsx",
+      "frontend/src/components/CityIncidentMap.tsx",
+      "frontend/src/components/PriorityQueue.tsx",
+      "frontend/src/components/HotspotAlerts.tsx",
+      "frontend/src/components/CategoryCharts.tsx",
+      "frontend/src/components/ReportsTable.tsx",
+      "frontend/src/components/IncidentDetailDialog.tsx",
+      "frontend/src/components/VoiceRecorderCard.tsx",
+      "frontend/src/components/WaveformVisualizer.tsx",
+      "frontend/src/components/DemoClipSelector.tsx"
+    ]
+  },
+  "leaflet_map_config": {
+    "dependencies_to_install": "leaflet @types/leaflet",
+    "bengaluru_center": [12.9716, 77.5946],
+    "tile_layer": "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+    "attribution": "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors &copy; <a href='https://carto.com/attributions'>CARTO</a>",
+    "hotspots": [
+      { "name": "Indiranagar 100ft Rd", "lat": 12.9784, "lng": 77.6408, "count": 28, "severity": "P1_CRITICAL", "radius": 750 },
+      { "name": "Silk Board Junction", "lat": 12.9172, "lng": 77.6228, "count": 34, "severity": "P1_CRITICAL", "radius": 850 },
+      { "name": "Whitefield ITPL Main Rd", "lat": 12.9866, "lng": 77.7383, "count": 19, "severity": "P2_HIGH", "radius": 600 },
+      { "name": "Koramangala 80ft Rd", "lat": 12.9352, "lng": 77.6245, "count": 22, "severity": "P2_HIGH", "radius": 650 },
+      { "name": "Hebbal Flyover Junction", "lat": 13.0358, "lng": 77.5970, "count": 15, "severity": "P2_HIGH", "radius": 550 },
+      { "name": "Jayanagar 4th Block", "lat": 12.9250, "lng": 77.5838, "count": 11, "severity": "P3_MEDIUM", "radius": 450 }
+    ]
+  },
+  "voice_engine_spec": {
+    "languages": [
+      { "code": "kn-IN", "label": "ಕನ್ನಡ (Kannada)", "short": "KN", "badge": "Primary" },
+      { "code": "hi-IN", "label": "हिन्दी (Hindi)", "short": "HI", "badge": "National" },
+      { "code": "en-IN", "label": "English (India)", "short": "EN", "badge": "Global" }
+    ],
+    "web_speech_api": "window.SpeechRecognition || window.webkitSpeechRecognition",
+    "demo_clips": [
+      {
+        "id": "demo-1",
+        "lang": "kn-IN",
+        "title": "ಇಂದಿರಾನಗರ ರಸ್ತೆಯಲ್ಲಿ ದೊಡ್ಡ ಗುಂಡಿ (Pothole)",
+        "transcript": "ಇಂದಿರಾನಗರ 100 ಫೀಟ್ ರೋಡ್‌ನಲ್ಲಿ ಮಳೆ ನೀರಿನಿಂದ ದೊಡ್ಡ ಗುಂಡಿ ಬಿದ್ದಿದೆ, ವಾಹನ ಸವಾರರು ಬೀಳುತ್ತಿದ್ದಾರೆ, ದಯವಿಟ್ಟು ತಕ್ಷಣ ರಿಪೇರಿ ಮಾಡಿ.",
+        "translation": "Deep pothole created due to rainwater on Indiranagar 100ft Road, two-wheeler riders are skidding. Please repair urgently.",
+        "ward": "Indiranagar (Ward 80)",
+        "lat": 12.9784,
+        "lng": 77.6408,
+        "category": "Roads & Potholes",
+        "priority_score": 92,
+        "severity": "P1_CRITICAL"
+      },
+      {
+        "id": "demo-2",
+        "lang": "hi-IN",
+        "title": "सिल्क बोर्ड पर पानी की पाइपलाइन लीकेज",
+        "transcript": "सिल्क बोर्ड फ्लाईओवर के पास मुख्य पानी की पाइपलाइन टूट गई है और सारा पानी सड़क पर बह रहा है, भारी ट्रैफिक जाम लगा है।",
+        "translation": "Main water pipeline burst near Silk Board flyover, heavy water logging on road causing massive traffic gridlock.",
+        "ward": "BTM Layout / Silk Board (Ward 176)",
+        "lat": 12.9172,
+        "lng": 77.6228,
+        "category": "Water Supply & Sewage",
+        "priority_score": 88,
+        "severity": "P1_CRITICAL"
+      },
+      {
+        "id": "demo-3",
+        "lang": "en-IN",
+        "title": "Broken Streetlight & Dark Stretch in Whitefield",
+        "transcript": "Near ITPL Gate 2 in Whitefield, five consecutive streetlights have been completely off for three days creating safety hazard for night shift workers.",
+        "translation": "Near ITPL Gate 2 in Whitefield, five consecutive streetlights have been completely off for three days creating safety hazard.",
+        "ward": "Whitefield / Kadugodi (Ward 84)",
+        "lat": 12.9866,
+        "lng": 77.7383,
+        "category": "Streetlights & Electricity",
+        "priority_score": 76,
+        "severity": "P2_HIGH"
+      },
+      {
+        "id": "demo-4",
+        "lang": "kn-IN",
+        "title": "ಜಯನಗರ ಕಸ ವಿಲೇವಾರಿ ಸಮಸ್ಯೆ (Garbage)",
+        "transcript": "ಜಯನಗರ 4ನೇ ಬ್ಲಾಕ್ ಕಾಂಪ್ಲೆಕ್ಸ್ ಹಿಂಭಾಗದಲ್ಲಿ ತ್ಯಾಜ್ಯ ಸಂಗ್ರಹವಾಗಿದ್ದು ದುರ್ವಾಸನೆ ಬರುತ್ತಿದೆ, ಸೊಳ್ಳೆಗಳ ಕಾಟ ಹೆಚ್ಚಾಗಿದೆ.",
+        "translation": "Overflowing garbage dump behind Jayanagar 4th Block complex, severe foul smell and mosquito breeding.",
+        "ward": "Jayanagar (Ward 153)",
+        "lat": 12.9250,
+        "lng": 77.5838,
+        "category": "Solid Waste Management",
+        "priority_score": 64,
+        "severity": "P3_MEDIUM"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "1. In frontend/index.html, ensure the <html> tag has class='dark' for dark navy mode default.",
+    "2. In frontend/src/index.css, import the Outfit, Plus Jakarta Sans, and JetBrains Mono fonts and define --font-sans, --font-heading, and --font-mono.",
+    "3. Install Leaflet packages: `cd /app/frontend && yarn add leaflet @types/leaflet` before rendering maps.",
+    "4. Ensure Leaflet CSS is imported (`import 'leaflet/dist/leaflet.css';`) in the map component or index.css.",
+    "5. Use Lucide icons for UI icons (Mic, MicOff, MapPin, AlertTriangle, ShieldCheck, Flame, RefreshCw, Volume2, Globe, Radio, TrendingUp, Sparkles, Filter, ChevronRight).",
+    "6. Build the Explainable Incident Priority Score logic: Score = (Severity Weight * 0.35) + (Hotspot Frequency * 0.25) + (Citizen Urgency Sentiment * 0.20) + (Traffic/Infrastructure Impact * 0.20), displayed with interactive formula tooltip breakdown.",
+    "7. All interactive buttons, inputs, tabs, audio selectors, and table rows must contain data-testid attributes (e.g. data-testid='kpi-total-reports', data-testid='voice-record-btn', data-testid='submit-report-btn', data-testid='lang-select-kn').",
+    "8. Seed a realistic Bengaluru synthetic dataset in backend/seed.py with 40+ incidents across wards (Indiranagar, Koramangala, Whitefield, HSR Layout, Malleshwaram, BTM Layout, Yelahanka, Jayanagar) with varying priority scores, categories, coordinates, and status.",
+    "9. Provide seamless fallback for browser Web Speech API with the 4 pre-recorded Bengaluru voice demo clips."
+  ]
+}

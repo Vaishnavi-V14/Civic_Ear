@@ -1,0 +1,13 @@
+{
+  "name": "civic",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "preview": "npm --prefix frontend run preview",
+    "backend": "python -m uvicorn server:app --host 127.0.0.1 --port 8001",
+    "test": "python -m pytest"
+  }
+}

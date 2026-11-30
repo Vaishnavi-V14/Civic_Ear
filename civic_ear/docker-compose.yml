@@ -1,0 +1,13 @@
+services:
+  civic-ear:
+    build: .
+    container_name: civic-ear-live
+    ports:
+      - "8501:8501"
+      - "3000:8501"
+    restart: unless-stopped
+    volumes:
+      - whisper-model-cache:/root/.cache/huggingface
+
+volumes:
+  whisper-model-cache:

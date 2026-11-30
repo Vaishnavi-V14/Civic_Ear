@@ -1,0 +1,22 @@
+# ==========================================================
+# GitHub Linguist Configuration for CIVIC EAR
+# Tells GitHub to detect and display all project programming languages
+# ==========================================================
+
+# Treat HTML templates as primary project code
+*.html linguist-detectable=true
+
+# Treat SQL database schema as primary project code
+*.sql linguist-detectable=true
+
+# Treat Shell startup & deployment scripts as primary project code
+*.sh linguist-detectable=true
+
+# Treat Dockerfiles as primary project code
+Dockerfile linguist-detectable=true
+*Dockerfile* linguist-detectable=true
+*.dockerfile linguist-detectable=true
+
+# Treat Docker Compose & workflow YAML configurations as detectable
+*.yml linguist-detectable=true
+*.yaml linguist-detectable=true
